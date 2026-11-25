@@ -5,6 +5,7 @@
 ## Continuous integration
 
 - GitHub Actions is the CI system.
+- Swift package builds and tests go through `brightdigit/swift-build`; runner versions are pinned; see [swift-build.md](swift-build.md).
 - Conventions for workflow names, triggers, and the build/test/lint matrix.
 - Which jobs run on GitHub-hosted runners and which need self-hosted macOS runners.
 - Caching, and keeping CI time and cost down.
