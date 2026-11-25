@@ -12,6 +12,7 @@ This repository is the written source of truth for our Swift work across apps, p
 | --- | --- |
 | [`style/`](style/README.md) | Code style, naming, formatting, linting |
 | [`architecture/`](architecture/README.md) | Package structure, concurrency, dependencies |
+| [`workflow/`](workflow/README.md) | Repository layout with git trees, branches, commits, pull requests and stacks |
 | [`testing/`](testing/README.md) | Test frameworks, coverage, what to test |
 | [`ci-release/`](ci-release/README.md) | CI conventions, code signing with Match, versioning, releases |
 | [`packages/`](packages/checklist.md) | Checklist for starting and shipping an open-source package |
