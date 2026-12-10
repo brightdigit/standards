@@ -20,6 +20,7 @@ MyPackage/
 - Clone with `git trees init <org>/<repo>`, never `git clone` or `gh repo clone`.
 - Add a working branch with `git trees add <branch>`. To repair a folder that was created another way, use `git trees track <dir>`.
 - Never create worktrees with raw `git worktree add`.
+- Never `git checkout` or `git switch` to another branch inside an existing branch folder, including `git checkout -b` for a new branch. Every branch, new or existing, gets its own folder through `git trees add <branch>`. Each folder stays on the branch it was created for.
 - Work inside the branch folder (`<repo>/<branch-slug>`). Git commands run from the container root fail with "must be run in a work tree".
 - `git trees list` shows which branches have folders.
 
@@ -29,7 +30,7 @@ MyPackage/
 
 ## Branches and commits
 
-- Create new branches from the latest `origin/main`.
+- Create new branches from the latest `origin/main`, as a new worktree with `git trees add` (see above), never by checking out a branch in an existing folder.
 - Push after committing. A commit that is not pushed is not finished work.
 - Commits are SSH-signed. If signing fails, check that the key is loaded (`ssh-add -l`) before doing anything else.
 - Keep each commit focused so the merge rules in [pull-requests.md](pull-requests.md) stay simple.
