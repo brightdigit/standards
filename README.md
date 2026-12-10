@@ -19,13 +19,12 @@ This repository is the written source of truth for our Swift work across apps, p
 | [`apps/`](apps/checklist.md) | Checklist for starting and shipping an app |
 | [`agents/`](agents/README.md) | How repositories are set up for coding agents |
 | [`decisions/`](decisions/) | Short decision records explaining why a standard exists |
-| [`taylr-candidates.md`](taylr-candidates.md) | Standards that [taylr](https://github.com/brightdigit/taylr) could scaffold automatically |
 
 ## How this fits with other BrightDigit repositories
 
 - **standards** (this repo) holds the rules and the reasoning. It is written for people first.
 - [**skills**](https://github.com/brightdigit/skills) holds instructions that help Claude apply these rules while working. A skill links to the standard it enforces and does not restate it.
-- [**taylr**](https://github.com/brightdigit/taylr) scaffolds new Swift apps and packages. Some standards here can become templates it generates; see [`taylr-candidates.md`](taylr-candidates.md).
+- [**taylr**](https://github.com/brightdigit/taylr) scaffolds new Swift apps and packages. Some standards here can become templates it generates; the list of candidates lives in the [taylr repository](https://github.com/brightdigit/taylr/blob/main/docs/standards-candidates.md).
 
 The dependency runs one way: `skills` and `taylr` point at `standards`, not the reverse. If a rule appears in a skill, it should first exist here.
 
