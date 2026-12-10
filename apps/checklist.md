@@ -16,5 +16,6 @@
 - [ ] Tests pass on target devices and OS versions
 - [ ] Accessibility checked (Dynamic Type, VoiceOver)
 - [ ] App Store metadata, screenshots, and privacy answers current
+- [ ] Marketing site pre-release checklist complete, including privacy-vs-binary audit (see [`websites/`](../websites/README.md) and [launch checklist](../websites/launch-checklist.md))
 - [ ] Build uploaded to TestFlight and verified
 - [ ] Release notes written
