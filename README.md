@@ -16,6 +16,7 @@ This repository is the written source of truth for our Swift work across apps, p
 | [`ci-release/`](ci-release/README.md) | CI conventions, code signing with Match, versioning, releases |
 | [`packages/`](packages/checklist.md) | Checklist for starting and shipping an open-source package |
 | [`apps/`](apps/checklist.md) | Checklist for starting and shipping an app |
+| [`agents/`](agents/README.md) | How repositories are set up for coding agents |
 | [`decisions/`](decisions/) | Short decision records explaining why a standard exists |
 | [`taylr-candidates.md`](taylr-candidates.md) | Standards that [taylr](https://github.com/brightdigit/taylr) could scaffold automatically |
 
