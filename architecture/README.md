@@ -11,3 +11,4 @@
 - Server-side Swift: Vapor conventions and deployment targets
 - Modularity: splitting targets, keeping platform-specific code isolated
 - Public API design: stability, deprecation policy, semantic versioning
+- SwiftUI state: move a view's state into an observable model past three `@State` properties; see [swiftui-state.md](swiftui-state.md).

@@ -10,5 +10,6 @@
 - Access control: default to the narrowest scope; what is `public` and why
 - Documentation comments: when required, format
 - File organization: one primary type per file, extensions, MARK usage
+- Type design: prefer protocols over enums, keep types and files small, avoid unneeded nesting; see [type-design.md](type-design.md).
 - Error handling: typed errors vs. generic, when to throw
 - Imports: ordering, and avoiding unnecessary imports
