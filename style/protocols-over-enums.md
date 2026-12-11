@@ -114,6 +114,8 @@ Keep an enum when the list is truly fixed and your code needs to handle every ca
 
 **Quick test:** if adding an option means editing more than one `switch`, or a library user would want to add one, it should probably be a protocol.
 
+If a `switch` only maps each case to a value, such as a string or another case, it does not need a protocol: use a dictionary instead. See [dictionaries instead of large switches](dictionaries-over-switches.md).
+
 ## Further reading
 
 - Lucy Galik, ["This Should Have Been a Struct: The Case Against Enums"](https://swiftcraft.uk/2026/session/this-should-have-been-a-struct-the-case-against-enums), Swift Craft 2026
