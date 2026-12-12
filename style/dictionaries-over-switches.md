@@ -22,7 +22,7 @@ return value
 - **One line per entry.** A 30-case `switch` is 60 lines of `case` and `return`. The same table is 30 lines and reads like a table.
 - **Switches come in pairs.** Mapping both ways means a second `switch` that has to stay in step with the first. One dictionary can be reversed (see `BidirectionalMap` below) so there is only one list to keep.
 - **A table can be used as a value.** You can list its keys, filter them, merge in overrides, or pass it to a test. A `switch` can only be called.
-- **Debug finds the gap; release survives it.** Data from a server, a command-line tool or a new OS version will one day contain a value you have not mapped. A `fatalError` or a force-unwrap would crash for your users. `assertionFailure` plus a fallback crashes only for you, while you can still fix it.
+- **Debug finds the gap; release survives it.** If a value you meant to map is missing from the table, `assertionFailure` stops a debug build at the lookup, and a release build uses the fallback. A `fatalError` or a force-unwrap would crash for your users instead. Values you never knew about, such as a new string from a server, are a separate case: route them to a fallback like `.unknown(rawValue)` before the lookup, without asserting.
 
 ## `assertionFailure`, `assert`, `precondition` and `fatalError`
 
@@ -96,7 +96,7 @@ extension RawMapped {
 }
 ```
 
-`BidirectionalMap` builds the reverse dictionary itself, and asserts if a value appears twice (keeping the first in release), so the two directions cannot drift apart. [`DeviceState`](https://github.com/brightdigit/SimulatorServices/blob/main/Sources/SimulatorServices/Components/DeviceState.swift), [`Platform`](https://github.com/brightdigit/SimulatorServices/blob/main/Sources/SimulatorServices/Components/Platform.swift), `PairState`, `ProductFamily`, `RuntimeImageKind` and `RuntimeImageState` all use it, and none of them has a `switch` of its own.
+`BidirectionalMap` builds the reverse dictionary itself, so there is only one list to maintain. Values must be unique: if two keys map to the same value, a debug build stops, and a release build keeps only one of the keys in the reverse table, so a round trip may not return the key you started with. [`DeviceState`](https://github.com/brightdigit/SimulatorServices/blob/main/Sources/SimulatorServices/Components/DeviceState.swift), [`Platform`](https://github.com/brightdigit/SimulatorServices/blob/main/Sources/SimulatorServices/Components/Platform.swift), `PairState`, `ProductFamily`, `RuntimeImageKind` and `RuntimeImageState` all use it, and none of them has a `switch` of its own.
 
 ### Only list the exceptions
 
@@ -111,6 +111,17 @@ public var displayName: String {
 ```
 
 Here a miss is expected, so there is no assertion.
+
+## Raw values
+
+Give a type a raw value only when the type really is that value: the string a server sends, the code in a file format, an identifier. Then `RawRepresentable` describes what the type is, and the compiler writes the mapping (`case shuttingDown = "Shutting Down"`).
+
+Do not use a raw value to attach data to a case. A display name, an image name, a localized label or a sort order is not what the case *is*; it is something you look up for the case. Put it in a dictionary keyed by the case, like `Platform.displayNames`. Two signs a raw value is being misused:
+
+- Changing the text a user sees would change what is encoded or stored.
+- A case needs a second string, and the only way to add it is a `switch`.
+
+When a raw value is real but the set can grow, such as data from a server or a command-line tool, keep the raw-value enum for the known options and map it to a public enum with an `.unknown(RawValue)` case through a `BidirectionalMap`, as SimulatorServices does. A raw-value enum cannot have associated values, so it has no other way to keep a value it does not recognize.
 
 ## Example: BushelKit macOS code names
 
@@ -145,7 +156,7 @@ public static func codeNameFor(majorVersion: Int, withDefault defaultName: Strin
 }
 ```
 
-When Apple ships a new macOS, a debug build stops at the assertion and points at the table. A user on an older release of the app sees the version number instead of a crash.
+There are two paths. `imageName(forMajorVersion:)` treats a missing code name as a bug: a debug build stops at the assertion, and a release build gets `nil`. `codeNameFor(majorVersion:withDefault:)` (and `imageNameWithDefault`, which uses it) treats a missing name as expected and returns the version number without asserting. Use the first where every version should be in the table, and the second for display, where a new macOS should still show something.
 
 ## Getting exhaustiveness back with a test
 
@@ -158,7 +169,7 @@ func everyRawOptionIsMapped(_ option: DeviceState.RawAvailableOptions) {
 }
 ```
 
-The test catches the missing entry on CI; the assertion catches anything the test does not cover, such as values that only arrive at runtime. See [Swift Testing](../testing/swift-testing.md) for how tests are organized.
+The test catches the missing entry on CI. The assertion is a second line of defense for known cases the test does not cover, and it is compiled out of release builds. A raw string that is not one of the known options never reaches the table: `RawDefined.init(rawValue:)` turns it into `.unknown` directly. See [Swift Testing](../testing/swift-testing.md) for how tests are organized.
 
 ## How this relates to protocols instead of enums
 
