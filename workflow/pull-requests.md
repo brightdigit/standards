@@ -15,6 +15,7 @@
   - **One commit:** rebase-merge.
   - **Several commits:** squash-merge.
 - In a stack, merge from the bottom up. Before merging a base PR, retarget its child PRs so that deleting the base branch does not close them automatically.
+- In private repositories, CI runs only on the top PR of a stack (skipped checks satisfy branch protection); see [top-of-stack gating](../ci-release/github-actions-cost.md#top-of-stack-gating).
 - After merging a release branch, close the linked issues with a comment that names the merging PR.
 
 **Why:** a single clean commit keeps its own history when rebased, while a multi-commit PR is usually easier to read as one squashed change. Merging while checks run risks landing a failure that your latest push introduced.
